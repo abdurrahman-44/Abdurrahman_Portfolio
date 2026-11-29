@@ -21,9 +21,14 @@ def test_portfolio_bundle_and_verified_projects():
     assert res.status_code == 200
     bundle = res.json()["bundle"]
     assert bundle["profile"]["full_name"] == "Abdurrahman Zarook"
-    assert len(bundle["projects"]) >= 12
+    assert len(bundle["projects"]) >= 13
 
-    # Check FederatedMind and completed vs ongoing classification
+    # Check Zarvex-POS, FederatedMind and completed vs ongoing classification
+    zp = next(p for p in bundle["projects"] if p["slug"] == "zarvex-pos")
+    assert zp["status"] == "Completed"
+    assert zp["github_url"] == "https://github.com/abdurrahman-44/Zarvex-POS"
+    assert zp["live_demo_url"] == "https://zarvex.pythonanywhere.com/"
+
     fm = next(p for p in bundle["projects"] if p["slug"] == "federated-mind")
     assert fm["status"] == "Ongoing"
     tl = next(p for p in bundle["projects"] if p["slug"] == "travel-lanka-ai")
@@ -31,6 +36,15 @@ def test_portfolio_bundle_and_verified_projects():
 
 
 def test_aurevon_portfolio_and_general_modes():
+    # Mode 1: Portfolio question about Zarvex-POS
+    r0 = client.post(
+        "/api/v1/ai/chat",
+        json={"message": "What is Zarvex-POS?", "mode": "portfolio", "history": []},
+    )
+    assert r0.status_code == 200
+    assert "Zarvex-POS" in r0.json()["reply"]
+    assert "Flask" in r0.json()["reply"]
+
     # Mode 1: Portfolio question about FederatedMind
     r1 = client.post(
         "/api/v1/ai/chat",

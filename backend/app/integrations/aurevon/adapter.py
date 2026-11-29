@@ -169,6 +169,23 @@ def synthesize_deterministic_answer(query: str, mode: str) -> Dict[str, Any]:
             "sources": ["AUREVON Portfolio Knowledge Base"],
         }
 
+    if "zarvex" in q or "pos" in q or "supermarket" in q or "retail" in q:
+        zp = next(p for p in projects if p["slug"] == "zarvex-pos")
+        return {
+            "reply": (
+                f"**{zp['title']}** — *{zp['subtitle']}*\n\n"
+                f"{zp['short_description']}\n\n"
+                f"- **Architecture**: {zp['architecture_summary']}\n"
+                f"- **Key Features**: {', '.join(zp['key_features'])}\n"
+                f"- **GitHub**: {zp['github_url']}\n"
+                f"- **Live Demo**: {zp.get('live_demo_url', '')}"
+            ),
+            "mode": "portfolio",
+            "provider": "aurevon-knowledge-engine",
+            "model": "verified-portfolio-graph",
+            "sources": ["Chapter 07: Projects — Zarvex-POS"],
+        }
+
     if "federated" in q or "flower" in q:
         fm = next(p for p in projects if p["slug"] == "federated-mind")
         return {

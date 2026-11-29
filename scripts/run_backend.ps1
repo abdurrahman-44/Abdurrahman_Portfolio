@@ -9,12 +9,15 @@ Set-Location $WorkspaceRoot
 
 # Check local venv first, then shared AUREVON venv
 $LocalVenv = Join-Path $WorkspaceRoot "backend\.venv\Scripts\python.exe"
-$AurevonVenv = "C:\Users\abdur\OneDrive\Desktop\AUREVON-AI\backend\.venv\Scripts\python.exe"
+$AurevonVenvD = "D:\Education\AUREVON-AI\backend\.venv\Scripts\python.exe"
+$AurevonVenvC = "C:\Users\abdur\OneDrive\Desktop\AUREVON-AI\backend\.venv\Scripts\python.exe"
 
 if (Test-Path $LocalVenv) {
     $PythonExe = $LocalVenv
-} elseif (Test-Path $AurevonVenv) {
-    $PythonExe = $AurevonVenv
+} elseif (Test-Path $AurevonVenvD) {
+    $PythonExe = $AurevonVenvD
+} elseif (Test-Path $AurevonVenvC) {
+    $PythonExe = $AurevonVenvC
 } else {
     $PythonExe = "C:\Users\abdur\.local\bin\python3.14.exe"
 }

@@ -242,8 +242,8 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioBundle = {
       name: 'Python',
       category: 'Programming Languages',
       proficiency_label: 'Core Stack',
-      description: 'Primary language for AI/ML research, FastAPI backends, async data pipelines, and federated learning.',
-      verified_projects: ['AUREVON AI', 'FederatedMind', 'THE MAKING OF ABDURRAHMAN'],
+      description: 'Primary language for AI/ML research, FastAPI/Flask backends, async data pipelines, and federated learning.',
+      verified_projects: ['AUREVON AI', 'Zarvex-POS', 'FederatedMind', 'THE MAKING OF ABDURRAHMAN'],
       icon_key: 'Code2',
       display_order: 1,
     },
@@ -345,9 +345,9 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioBundle = {
       id: 'skill-flask',
       name: 'Flask',
       category: 'Backend Development',
-      proficiency_label: 'Active Practice',
-      description: 'Lightweight Python web microservices and ML model inference endpoints.',
-      verified_projects: ['GreenRoute AI Backend Prototypes'],
+      proficiency_label: 'Core Stack',
+      description: 'Modular Python web applications, Jinja2 server-rendered architectures, RBAC authentication, and transactional retail backends.',
+      verified_projects: ['Zarvex-POS', 'GreenRoute AI Backend Prototypes'],
       icon_key: 'Cpu',
       display_order: 11,
     },
@@ -400,8 +400,8 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioBundle = {
       name: 'MySQL & SQLite (Async)',
       category: 'Databases',
       proficiency_label: 'Core Stack',
-      description: 'Normalized relational modeling with SQLAlchemy 2.0 Async (`aiosqlite`) and traditional MySQL.',
-      verified_projects: ['AUREVON AI', 'Gym Management System', 'Library Management System'],
+      description: 'Normalized relational modeling, foreign-key integrity, automated backup/recovery pipelines, SQLAlchemy 2.0 Async, and MySQL.',
+      verified_projects: ['Zarvex-POS', 'AUREVON AI', 'Gym Management System', 'Library Management System'],
       icon_key: 'HardDrive',
       display_order: 16,
     },
@@ -442,6 +442,41 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioBundle = {
   ],
 
   projects: [
+    {
+      id: 'proj-zarvex-pos',
+      slug: 'zarvex-pos',
+      title: 'Zarvex-POS',
+      subtitle: 'Integrated Web-Based Point of Sale & Supermarket Management Platform',
+      short_description:
+        'Full-featured retail POS and supermarket management system built with Python, Flask, SQLite, HTML5, CSS3, and Jinja2—unifying billing, inventory, analytics, RBAC, and automated database backups.',
+      overview:
+        'Zarvex-POS ("Simplify Retail. Empower Business.") is a complete, 10-phase web-based Point of Sale and supermarket management platform engineered in Python and Flask. It unifies fast checkout billing, real-time inventory & expiry tracking, gross profit analytics, customer & supplier directories, role-based employee administration (Administrator & Cashier), and automated SQLite backup/recovery utilities into one cohesive system.',
+      problem_statement:
+        'Small-to-medium retail stores and supermarkets often struggle with disconnected billing counters, manual stock tracking, lack of role separation between cashiers and managers, and vulnerable local databases without automated recovery tools.',
+      proposed_solution:
+        'Engineered a modular 10-table relational SQLite & Flask architecture with 26 Jinja2 templates, transactional checkout with duplicate-submission protection (`checkout_tokens`), Werkzeug password hashing, CSRF protection, and a 20-check automated verification suite (`test_system.py`).',
+      key_features: [
+        'Fast Point of Sale (POS) billing with barcode/product search, cart discounts, duplicate-checkout token guard, and printable receipts',
+        'Real-time Inventory Management with stock-in/stock-out tracking, automatic checkout deduction, low-stock alerts, and expiry monitoring',
+        'Business Analytics & Reporting dashboard tracking revenue, gross profit, product performance, and exportable sales reports',
+        'Customer & Supplier Management with purchase histories, walk-in customer support, and product-supplier assignments',
+        'Role-Based Access Control (Administrator vs. Cashier) with Werkzeug password hashing, session expiration, and CSRF protection',
+        'Automated CLI Database Backup & Restore utilities (`backup_database.py`, `restore_database.py`) and 100% passing test suite (`test_system.py`)',
+      ],
+      architecture_summary:
+        '26 Jinja2 HTML5/CSS3 Templates -> Modular Flask Blueprints (app, billing, inventory, customers, suppliers, reports, employees, settings, demo) -> Parameterized SQLite Engine (10 Relational Tables + Backup/Restore CLI).',
+      development_challenges:
+        'Enforcing atomic stock deduction and preventing duplicate receipt creation on rapid cashier clicks using server-side checkout tokens and foreign-key-constrained SQLite transactions.',
+      category: 'Software Development',
+      status: 'Completed',
+      is_featured: true,
+      featured_order: 1,
+      technologies: ['Python', 'Flask', 'SQLite', 'Jinja2', 'HTML5', 'CSS3', 'Werkzeug Security'],
+      screenshots: [],
+      github_url: 'https://github.com/abdurrahman-44/Zarvex-POS',
+      live_demo_url: 'https://zarvex.pythonanywhere.com/',
+      year: '2026',
+    },
     {
       id: 'proj-federated-mind',
       slug: 'federated-mind',
@@ -823,12 +858,12 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioBundle = {
   achievements: [
     {
       id: 'stat-completed-projects',
-      metric_value: 7,
+      metric_value: 8,
       metric_suffix: '+',
       label: 'Completed Projects',
-      sublabel: 'Plus 5 Active AI & Research Systems (12 Total Verified)',
+      sublabel: 'Plus 5 Active AI & Research Systems (13 Total Verified)',
       verification_note:
-        'Verified against completed repositories: AUREVON AI, Travel-Lanka AI, PechaVote, WAHDATH, Gym, Employee, Library & Hotel Management Systems.',
+        'Verified against completed repositories: Zarvex-POS, AUREVON AI, Travel-Lanka AI, PechaVote, WAHDATH, Gym, Employee, Library & Hotel Management Systems.',
       is_verified: true,
       display_order: 1,
     },

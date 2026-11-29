@@ -121,6 +121,23 @@ function synthesizeVerifiedLocalResponse(
     };
   }
 
+  if (q.includes('zarvex') || q.includes('pos') || q.includes('supermarket') || q.includes('retail')) {
+    const zp = bundle.projects.find((p) => p.slug === 'zarvex-pos');
+    return {
+      reply:
+        `**Zarvex-POS** (*"Simplify Retail. Empower Business."*) is Abdurrahman's integrated web-based Point of Sale and supermarket management platform.\n\n` +
+        `- **Core Stack**: ${zp?.technologies.join(', ')}\n` +
+        `- **Architecture**: 26 Jinja2 HTML5/CSS3 templates powered by modular Flask blueprints and a 10-table relational SQLite schema with automated CLI backup/restore utilities.\n` +
+        `- **Key Capabilities**: Fast POS billing & printable receipts, inventory & expiry tracking, revenue & gross profit analytics, customer/supplier directories, and Role-Based Access Control (Administrator vs. Cashier).\n` +
+        `- **GitHub**: ${zp?.github_url}\n` +
+        `- **Live Interactive Demo**: ${zp?.live_demo_url}`,
+      mode: 'portfolio',
+      provider: 'aurevon-portfolio-knowledge',
+      model: 'verified-knowledge-graph',
+      sources: ['Chapter 07: Projects — Zarvex-POS'],
+    };
+  }
+
   if (q.includes('federated') || q.includes('flower') || q.includes('flwr')) {
     const fm = bundle.projects.find((p) => p.slug === 'federated-mind');
     return {
